@@ -1,0 +1,515 @@
+.dpp {
+  --paper: #f7f7f0;
+  --header: #edeee5;
+  --ink: #17241f;
+  --secondary: #54635a;
+  --pine: #205746;
+  --pine-dark: #143d30;
+  --edge: #8e9b90;
+  --danger: #962e2b;
+  --gutter: clamp(20px, 5vw, 72px);
+  --mono: Consolas, "SFMono-Regular", Menlo, monospace;
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  color: var(--ink);
+  background: var(--paper);
+  font:
+    16px/1.55 "Segoe UI",
+    Arial,
+    sans-serif;
+}
+
+.dpp-frame {
+  width: min(100% - var(--gutter) * 2, 1128px);
+  margin-inline: auto;
+}
+
+.dpp-header {
+  background: var(--header);
+}
+
+.dpp-header-inner {
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) max-content minmax(max-content, 1fr);
+  align-items: center;
+  gap: 20px 34px;
+  padding-block: 20px;
+}
+
+.dpp-brand {
+  display: inline-flex;
+  justify-self: start;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink);
+  font-size: 19px;
+  font-weight: 720;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+
+.dpp-brand-symbol {
+  position: relative;
+  display: grid;
+  width: 31px;
+  height: 24px;
+  place-items: center;
+  border: 1.5px solid var(--pine);
+  border-radius: 4px;
+  color: var(--pine);
+}
+
+.dpp-brand-symbol span {
+  width: 12px;
+  height: 8px;
+  border: 1.5px solid currentColor;
+  border-radius: 1px;
+}
+
+.dpp-brand-symbol::before,
+.dpp-brand-symbol::after {
+  position: absolute;
+  top: 50%;
+  width: 4px;
+  height: 1px;
+  background: currentColor;
+  content: "";
+}
+
+.dpp-brand-symbol::before {
+  left: 2px;
+}
+.dpp-brand-symbol::after {
+  right: 2px;
+}
+
+.dpp-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px clamp(18px, 3vw, 40px);
+}
+
+.dpp-nav a {
+  padding-block: 5px;
+  color: var(--secondary);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.dpp-nav a:hover,
+.dpp-nav a[aria-current="page"] {
+  color: var(--pine-dark);
+}
+
+.dpp-nav a[aria-current="page"] {
+  font-weight: 750;
+}
+
+.dpp-wallet {
+  justify-self: end;
+  min-width: 0;
+}
+
+.dpp-wallet-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px 14px;
+}
+
+.dpp-wallet-address {
+  color: var(--pine-dark);
+  font: 14px/1.6 var(--mono);
+}
+
+.dpp-wallet-message.dpp-message {
+  margin-top: 6px;
+  color: var(--danger);
+  font-size: 14px;
+  text-align: right;
+}
+
+.dpp-main {
+  flex: 1;
+  padding-block: clamp(48px, 8vh, 85px) clamp(44px, 7vh, 72px);
+}
+
+.dpp-intro h1,
+.dpp-record h2,
+.dpp-operation h2 {
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  margin: 0;
+}
+
+.dpp-intro h1 {
+  max-width: 19ch;
+  font-size: clamp(42px, 6vw, 76px);
+  line-height: 1.04;
+  letter-spacing: -0.058em;
+  text-wrap: balance;
+}
+
+.dpp-intro p {
+  max-width: 51ch;
+  margin: 18px 0 0;
+  color: var(--secondary);
+  font-size: clamp(16px, 1.6vw, 20px);
+  line-height: 1.55;
+}
+
+.dpp-button.btn {
+  display: inline-flex;
+  min-width: 0;
+  min-height: 49px;
+  height: auto;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 20px;
+  border: 1px solid var(--pine);
+  border-radius: 5px;
+  color: #fff;
+  background: var(--pine);
+  font:
+    650 15px/1.35 "Segoe UI",
+    Arial,
+    sans-serif;
+  letter-spacing: 0;
+  text-align: center;
+  text-decoration: none;
+  white-space: normal;
+  box-shadow: none;
+}
+
+.dpp-button.btn:not(:disabled):hover {
+  border-color: var(--pine-dark);
+  background: var(--pine-dark);
+}
+
+.dpp-button.dpp-button-quiet {
+  color: var(--pine-dark);
+  background: transparent;
+}
+
+.dpp-button.dpp-button-quiet:not(:disabled):hover {
+  color: #fff;
+}
+
+.dpp-wallet .dpp-button {
+  min-height: 40px;
+  padding: 8px 13px;
+  font-size: 14px;
+}
+
+.dpp-button.btn:disabled {
+  border-color: #bdc5ba;
+  color: #48554d;
+  background: #e6e9e0;
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+.dpp :is(a, button, input):focus-visible {
+  outline: 2px solid var(--pine-dark);
+  outline-offset: 3px;
+}
+
+.dpp-skip {
+  position: absolute;
+  z-index: 3;
+  top: 8px;
+  left: 8px;
+  padding: 6px 12px;
+  transform: translateY(calc(-100% - 12px));
+  color: #fff;
+  background: var(--pine-dark);
+}
+
+.dpp-skip:focus {
+  transform: none;
+}
+
+.dpp-lookup {
+  max-width: 660px;
+  margin-top: clamp(28px, 4vw, 42px);
+}
+
+.dpp-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 15px;
+  font-weight: 680;
+}
+
+.dpp-lookup-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+}
+
+.dpp-input.input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 49px;
+  padding-inline: 14px;
+  border: 1px solid var(--edge);
+  border-radius: 5px;
+  color: var(--ink);
+  background: transparent;
+  font:
+    16px/1.4 "Segoe UI",
+    Arial,
+    sans-serif;
+  box-shadow: none;
+  outline-offset: 3px;
+}
+
+.dpp-input.input::placeholder {
+  color: #607066;
+}
+.dpp-input.input[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+.dpp-input.dpp-input-code {
+  font-family: var(--mono);
+}
+
+.dpp-hint {
+  display: block;
+  margin-top: 9px;
+  color: var(--secondary);
+  font-size: 14px;
+}
+
+.dpp-message {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--secondary);
+  font-size: 15px;
+}
+
+.dpp-message[data-tone="error"] {
+  color: var(--danger);
+}
+.dpp-message[data-tone="success"] {
+  color: var(--pine-dark);
+  font-weight: 700;
+}
+
+.dpp-lookup-feedback:not(:empty) {
+  margin-top: 18px;
+}
+
+.dpp-record {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(34px, 7vw, 104px);
+  margin-top: clamp(34px, 5.2vw, 66px);
+}
+
+.dpp-record h2,
+.dpp-operation h2 {
+  overflow-wrap: anywhere;
+  font-size: clamp(29px, 3.35vw, 41px);
+  line-height: 1.11;
+  letter-spacing: -0.035em;
+}
+
+.dpp-record .dpp-history h2 {
+  font-size: clamp(27px, 2.7vw, 35px);
+}
+
+.dpp-record-serial {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 9px;
+  margin: 9px 0 24px;
+  color: var(--secondary);
+  font-size: 15px;
+}
+
+.dpp code {
+  overflow-wrap: anywhere;
+  color: var(--pine-dark);
+  font-family: var(--mono);
+}
+
+.dpp-facts {
+  display: grid;
+  gap: 15px;
+  margin: 0;
+}
+
+.dpp-facts dt {
+  color: var(--secondary);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.dpp-facts dd {
+  margin: 3px 0 0;
+  font-size: 15px;
+}
+
+.dpp-transfer-count {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.dpp-transfer-count dd {
+  color: var(--pine-dark);
+  font: 700 24px/1.15 var(--mono);
+}
+
+.dpp-events {
+  display: grid;
+  gap: 17px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dpp-events li {
+  display: grid;
+  gap: 3px;
+}
+.dpp-events code {
+  font-size: 14px;
+}
+
+.dpp-event-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 10px;
+}
+
+.dpp-event-label strong {
+  font-size: 15px;
+  font-weight: 680;
+}
+.dpp-event-label span {
+  color: var(--secondary);
+  font-size: 13px;
+}
+.dpp-history .dpp-message {
+  margin-top: 16px;
+}
+
+.dpp-operation-notice {
+  margin-top: 18px;
+  color: var(--pine-dark);
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.dpp-operation-notice:empty {
+  display: none;
+}
+
+.dpp-operations {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(42px, 8vw, 112px);
+  margin-top: clamp(35px, 5.5vw, 72px);
+}
+
+.dpp-operation-description {
+  min-height: 3em;
+  margin: 9px 0 18px;
+  color: var(--secondary);
+  font-size: 15px;
+}
+
+.dpp-form {
+  display: grid;
+  gap: 17px;
+}
+.dpp-form .dpp-button {
+  justify-self: start;
+}
+.dpp-operation-feedback:not(:empty) {
+  margin-top: 15px;
+}
+
+.dpp-transaction-hash {
+  margin: 7px 0 0;
+  color: var(--secondary);
+  font-size: 13px;
+}
+
+.dpp-transaction-hash code {
+  display: block;
+  overflow-wrap: normal;
+  text-wrap: balance;
+}
+.dpp-intro > .dpp-button {
+  margin-top: 23px;
+}
+
+.dpp-footer-inner {
+  display: flex;
+  justify-content: flex-end;
+  padding-block: 14px 22px;
+  color: var(--secondary);
+  font-size: 13px;
+}
+
+@media (max-width: 925px) {
+  .dpp-header-inner {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 13px 20px;
+  }
+
+  .dpp-nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+@media (max-width: 720px) {
+  .dpp-record,
+  .dpp-operations {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dpp-operation-description {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .dpp-header-inner {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 16px;
+  }
+  .dpp-nav {
+    grid-row: auto;
+  }
+  .dpp-wallet {
+    justify-self: start;
+  }
+  .dpp-wallet-controls {
+    justify-content: flex-start;
+  }
+  .dpp-wallet-message.dpp-message {
+    text-align: left;
+  }
+  .dpp-lookup-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dpp-lookup-controls .dpp-button {
+    justify-self: start;
+  }
+  .dpp-footer-inner {
+    justify-content: flex-start;
+  }
+}
